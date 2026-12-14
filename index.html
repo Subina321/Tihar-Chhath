@@ -1,0 +1,929 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tihar & Chhath | Festivals of Nepal</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        :root {
+            --maroon: #641b2e;
+            --dark-maroon: #35101c;
+            --gold: #e7b84b;
+            --cream: #fff8eb;
+            --text: #3b2630;
+        }
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            margin: 0;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        section {
+            padding: 85px 0;
+            scroll-margin-top: 75px;
+        }
+
+        .section-title {
+            color: var(--maroon);
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 45px;
+            color: #725c62;
+            line-height: 1.8;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: rgba(53, 16, 28, 0.97);
+            padding: 15px 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold) !important;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .navbar .nav-link {
+            color: white !important;
+            margin-left: 12px;
+            transition: color 0.3s ease;
+        }
+
+        .navbar .nav-link:hover {
+            color: var(--gold) !important;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+            background:
+                linear-gradient(rgba(36, 9, 20, 0.65),
+                                rgba(36, 9, 20, 0.78)),
+                url("https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=2000&q=85")
+                center/cover no-repeat;
+            padding: 120px 20px;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            padding: 8px 18px;
+            border-radius: 50px;
+            margin-bottom: 25px;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.7rem, 7vw, 5.5rem);
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+        }
+
+        .hero p {
+            max-width: 720px;
+            margin: 0 auto 32px;
+            line-height: 1.9;
+            color: #f8eaf0;
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: var(--dark-maroon);
+            border: 2px solid var(--gold);
+            padding: 12px 26px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .btn-gold:hover {
+            background: transparent;
+            color: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        .btn-outline-gold {
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            padding: 12px 26px;
+            border-radius: 50px;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-gold:hover {
+            background: var(--gold);
+            color: var(--dark-maroon);
+        }
+
+        /* ABOUT */
+        .about-box {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            height: 100%;
+            box-shadow: 0 10px 35px rgba(70, 25, 40, 0.08);
+        }
+
+        .about-box h3 {
+            color: var(--maroon);
+            margin-bottom: 18px;
+        }
+
+        .about-box p {
+            line-height: 1.9;
+            color: #715d62;
+        }
+
+        .festival-symbol {
+            font-size: 2.6rem;
+            margin-bottom: 15px;
+        }
+
+        /* FESTIVAL FEATURE CARDS */
+        .festival-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 100%;
+            box-shadow: 0 10px 30px rgba(60, 20, 35, 0.1);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .festival-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(60, 20, 35, 0.17);
+        }
+
+        .festival-card img {
+            width: 100%;
+            height: 270px;
+            object-fit: cover;
+        }
+
+        .festival-card-body {
+            padding: 28px;
+        }
+
+        .festival-card h3 {
+            color: var(--maroon);
+            margin-bottom: 15px;
+        }
+
+        .festival-card p {
+            line-height: 1.8;
+            color: #715d62;
+        }
+
+        /* 3D PHOTO GALLERY */
+        .tihar-3d-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 18px;
+            background: var(--dark-maroon);
+            perspective: 1000px;
+            transform-style: preserve-3d;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+            transition:
+                transform 0.5s ease,
+                box-shadow 0.5s ease;
+            cursor: pointer;
+            isolation: isolate;
+        }
+
+        .tihar-3d-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+            transition:
+                transform 0.7s ease,
+                filter 0.5s ease;
+        }
+
+        .tihar-3d-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background: linear-gradient(
+                to top,
+                rgba(35, 8, 15, 0.95) 0%,
+                rgba(35, 8, 15, 0.2) 55%,
+                transparent 100%
+            );
+            opacity: 0.8;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+        }
+
+        .tihar-3d-card .caption {
+            position: absolute;
+            left: 22px;
+            right: 18px;
+            bottom: 20px;
+            z-index: 2;
+            color: white;
+            transform: translateY(15px);
+            opacity: 0;
+            transition:
+                opacity 0.5s ease,
+                transform 0.5s ease;
+            pointer-events: none;
+        }
+
+        .tihar-3d-card .caption h5 {
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin-bottom: 7px;
+        }
+
+        .tihar-3d-card .caption p {
+            margin: 0;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .tihar-3d-card:hover,
+        .tihar-3d-card:focus-visible {
+            transform: rotateX(4deg) rotateY(-5deg) translateY(-9px)
+                       scale(1.02);
+            box-shadow: 0 22px 40px rgba(212, 160, 23, 0.35);
+            outline: none;
+        }
+
+        .tihar-3d-card:hover img,
+        .tihar-3d-card:focus-visible img {
+            transform: scale(1.13);
+            filter: brightness(0.8) saturate(1.2);
+        }
+
+        .tihar-3d-card:hover::after,
+        .tihar-3d-card:focus-visible::after {
+            opacity: 1;
+        }
+
+        .tihar-3d-card:hover .caption,
+        .tihar-3d-card:focus-visible .caption {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* TRADITIONS */
+        .tradition-section {
+            background: #f6e9d5;
+        }
+
+        .tradition-item {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            height: 100%;
+            border-bottom: 4px solid var(--gold);
+            transition: transform 0.3s ease;
+        }
+
+        .tradition-item:hover {
+            transform: translateY(-6px);
+        }
+
+        .tradition-item h4 {
+            color: var(--maroon);
+            margin-bottom: 12px;
+        }
+
+        .tradition-item p {
+            color: #715d62;
+            line-height: 1.8;
+            margin-bottom: 0;
+        }
+
+        /* WISHES */
+        .wishes-section {
+            background:
+                linear-gradient(rgba(53, 16, 28, 0.94),
+                                rgba(53, 16, 28, 0.94)),
+                url("https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1800&q=80")
+                center/cover;
+            color: white;
+        }
+
+        .wishes-section .section-title {
+            color: var(--gold);
+        }
+
+        .wishes-section .section-subtitle {
+            color: #f0dfe4;
+        }
+
+        .wishes-form {
+            max-width: 650px;
+            margin: auto;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 30px;
+        }
+
+        .wishes-form .form-control {
+            padding: 13px 15px;
+            border-radius: 10px;
+            border: 1px solid #e6c8d0;
+        }
+
+        .wishes-form .form-control:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 0.2rem rgba(231, 184, 75, 0.2);
+        }
+
+        #wishMessage {
+            display: none;
+            color: var(--gold);
+            font-weight: 600;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #210b13;
+            color: #eadde1;
+            padding: 30px 15px;
+            text-align: center;
+        }
+
+        footer span {
+            color: var(--gold);
+        }
+
+        /* MOBILE */
+        @media (max-width: 767px) {
+            section {
+                padding: 60px 0;
+            }
+
+            .hero {
+                min-height: 78vh;
+            }
+
+            .tihar-3d-card img {
+                height: 260px;
+            }
+
+            .tihar-3d-card .caption {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            .wishes-form {
+                padding: 22px;
+            }
+        }
+
+        @media (hover: none) {
+            .tihar-3d-card .caption {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="#home">Nepal Festivals ✨</a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarContent"
+                aria-controls="navbarContent"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="#tihar">Tihar</a></li>
+                <li class="nav-item"><a class="nav-link" href="#chhath">Chhath</a></li>
+                <li class="nav-item"><a class="nav-link" href="#traditions">Traditions</a></li>
+                <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+                <li class="nav-item"><a class="nav-link" href="#wishes">Wishes</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="home">
+    <div class="hero-content">
+        <span class="hero-tag">CULTURE • TRADITION • TOGETHERNESS</span>
+
+        <h1>Celebrating the Beauty of <span>Nepal</span></h1>
+
+        <p>
+            Discover the lights of Tihar and the devotion of Chhath.
+            Explore the traditions, rituals, colors and beautiful moments
+            that bring families and communities together.
+        </p>
+
+        <a href="#about" class="btn-gold me-2 mb-2">Explore Festivals</a>
+        <a href="#gallery" class="btn-outline-gold mb-2">View Gallery</a>
+    </div>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+    <div class="container">
+        <h2 class="section-title">Festivals That Bring Us Together</h2>
+
+        <p class="section-subtitle">
+            Nepal is a land of diverse cultures and celebrations.
+            Tihar and Chhath are cherished festivals that express gratitude,
+            devotion, family bonds and hope.
+        </p>
+
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="about-box">
+                    <div class="festival-symbol">🪔</div>
+                    <h3>The Magic of Tihar</h3>
+                    <p>
+                        Tihar, also known as the festival of lights, is
+                        celebrated with oil lamps, colorful rangoli,
+                        flowers, music and family gatherings. Each day
+                        honors a different relationship or form of life.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="about-box">
+                    <div class="festival-symbol">🌅</div>
+                    <h3>The Devotion of Chhath</h3>
+                    <p>
+                        Chhath is a festival dedicated to the Sun God and
+                        Chhathi Maiya. Devotees gather near rivers, ponds
+                        and other water bodies to offer prayers at sunset
+                        and sunrise.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TIHAR -->
+<section id="tihar" class="bg-white">
+    <div class="container">
+        <h2 class="section-title">🪔 Tihar — Festival of Lights</h2>
+
+        <p class="section-subtitle">
+            Homes glow with lights, colorful rangoli and marigold garlands.
+            Tihar celebrates the bond between people, animals and nature.
+        </p>
+
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="festival-card">
+                    <img
+                        src="https://commons.wikimedia.org/wiki/Special:FilePath/Nepali_Style_Rangoli.jpg"
+                        alt="Colorful traditional rangoli for Tihar"
+                        loading="lazy">
+
+                    <div class="festival-card-body">
+                        <h3>Colorful Rangoli</h3>
+                        <p>
+                            Rangoli designs decorate doorways and courtyards,
+                            welcoming good fortune and adding vibrant colors
+                            to the celebration.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="festival-card">
+                    <img
+                        src="https://commons.wikimedia.org/wiki/Special:FilePath/Kukur_Tihar_2.jpg"
+                        alt="Dog being honored during Kukur Tihar"
+                        loading="lazy">
+
+                    <div class="festival-card-body">
+                        <h3>Kukur Tihar</h3>
+                        <p>
+                            Dogs are honored with flower garlands, tika
+                            and treats to recognize their loyalty and
+                            companionship.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CHHATH -->
+<section id="chhath">
+    <div class="container">
+        <h2 class="section-title">🌅 Chhath — Worship of the Sun</h2>
+
+        <p class="section-subtitle">
+            Chhath is a meaningful celebration of faith, gratitude,
+            purity and the life-giving power of the Sun.
+        </p>
+
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="festival-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85"
+                        alt="Golden sunlight over a natural landscape"
+                        loading="lazy">
+
+                    <div class="festival-card-body">
+                        <h3>Prayers at Sunrise</h3>
+                        <p>
+                            Devotees offer prayers to the rising Sun,
+                            expressing gratitude for life, health
+                            and prosperity.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="festival-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1000&q=85"
+                        alt="Warm golden sunrise across the horizon"
+                        loading="lazy">
+
+                    <div class="festival-card-body">
+                        <h3>Evening Arghya</h3>
+                        <p>
+                            Families gather near water to offer arghya
+                            to the setting Sun in a beautiful display
+                            of devotion and togetherness.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TRADITIONS -->
+<section id="traditions" class="tradition-section">
+    <div class="container">
+        <h2 class="section-title">Beautiful Festival Traditions</h2>
+
+        <p class="section-subtitle">
+            Every ritual carries a meaning and connects people
+            with their culture and community.
+        </p>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="tradition-item">
+                    <h4>🪔 Lighting Diyas</h4>
+                    <p>
+                        Small oil lamps light up homes and symbolize
+                        hope, warmth and the triumph of light over darkness.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="tradition-item">
+                    <h4>🌼 Flowers and Tika</h4>
+                    <p>
+                        Flowers, tika and blessings express respect,
+                        affection and good wishes for loved ones.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="tradition-item">
+                    <h4>🍎 Chhath Offerings</h4>
+                    <p>
+                        Fruits and traditional offerings are presented
+                        during prayers to express gratitude to the Sun.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="tradition-item">
+                    <h4>🎶 Deusi-Bhailo</h4>
+                    <p>
+                        Groups sing traditional songs, share blessings
+                        and celebrate together during Tihar.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="tradition-item">
+                    <h4>👨‍👩‍👧 Family Gatherings</h4>
+                    <p>
+                        Families come together to share food, exchange
+                        blessings and strengthen their relationships.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="tradition-item">
+                    <h4>🙏 Faith and Gratitude</h4>
+                    <p>
+                        Both festivals encourage gratitude, devotion,
+                        community spirit and respect for nature.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 3D GALLERY -->
+<section id="gallery">
+    <div class="container">
+        <h2 class="section-title">✨ Tihar Photo Gallery</h2>
+
+        <p class="section-subtitle">
+            Explore the beauty of Tihar. Hover over a picture to see
+            its 3D movement, zoom effect, golden glow and caption.
+        </p>
+
+        <div class="row g-4">
+
+            <!-- Rangoli -->
+            <div class="col-sm-6 col-lg-3">
+                <a
+                    href="https://commons.wikimedia.org/wiki/Category:Tihar"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-decoration-none text-white">
+
+                    <div class="tihar-3d-card" tabindex="0">
+                        <img
+                            src="https://commons.wikimedia.org/wiki/Special:FilePath/Nepali_Style_Rangoli.jpg"
+                            alt="Traditional rangoli made for Tihar"
+                            loading="lazy">
+
+                        <div class="caption">
+                            <h5>Beautiful Rangoli</h5>
+                            <p>Colors, creativity and blessings.</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Kukur Tihar -->
+            <div class="col-sm-6 col-lg-3">
+                <a
+                    href="https://commons.wikimedia.org/wiki/Category:Kukur_Tihar"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-decoration-none text-white">
+
+                    <div class="tihar-3d-card" tabindex="0">
+                        <img
+                            src="https://commons.wikimedia.org/wiki/Special:FilePath/Kukur_Tihar_2.jpg"
+                            alt="Kukur Tihar celebration"
+                            loading="lazy">
+
+                        <div class="caption">
+                            <h5>Kukur Tihar</h5>
+                            <p>Honoring our loyal companions.</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Laxmi Puja -->
+            <div class="col-sm-6 col-lg-3">
+                <a
+                    href="https://commons.wikimedia.org/wiki/Category:Tihar"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-decoration-none text-white">
+
+                    <div class="tihar-3d-card" tabindex="0">
+                        <img
+                            src="https://commons.wikimedia.org/wiki/Special:FilePath/Laxmi_Puja.jpg"
+                            alt="Laxmi Puja during Tihar"
+                            loading="lazy">
+
+                        <div class="caption">
+                            <h5>Laxmi Puja</h5>
+                            <p>Lamps welcome prosperity and happiness.</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Bhai Tika -->
+            <div class="col-sm-6 col-lg-3">
+                <a
+                    href="https://commons.wikimedia.org/wiki/Category:Tihar"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-decoration-none text-white">
+
+                    <div class="tihar-3d-card" tabindex="0">
+                        <img
+                            src="https://commons.wikimedia.org/wiki/Special:FilePath/Bhai_tika_Tihar.jpg"
+                            alt="Bhai Tika celebration with family"
+                            loading="lazy">
+
+                        <div class="caption">
+                            <h5>Bhai Tika</h5>
+                            <p>Celebrating the bond between siblings.</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+        </div>
+
+        <p class="text-center mt-4 small text-secondary">
+            Photos are loaded from external websites. If an image does not
+            appear, check the source filename or replace its image URL.
+        </p>
+    </div>
+</section>
+
+<!-- FESTIVAL WISHES -->
+<section id="wishes" class="wishes-section">
+    <div class="container">
+        <h2 class="section-title">Send Festival Wishes</h2>
+
+        <p class="section-subtitle">
+            Share your warm wishes for Tihar and Chhath with friends
+            and family.
+        </p>
+
+        <form class="wishes-form" id="wishesForm">
+            <div class="mb-3">
+                <label for="visitorName" class="form-label">Your name</label>
+                <input
+                    type="text"
+                    class="form-control"
+                    id="visitorName"
+                    placeholder="Enter your name"
+                    required>
+            </div>
+
+            <div class="mb-3">
+                <label for="festival" class="form-label">
+                    Choose a festival
+                </label>
+
+                <select class="form-select form-control"
+                        id="festival"
+                        required>
+                    <option value="">Select a festival</option>
+                    <option value="Tihar">Tihar</option>
+                    <option value="Chhath">Chhath</option>
+                    <option value="Tihar and Chhath">Both festivals</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="wishText" class="form-label">
+                    Your message
+                </label>
+
+                <textarea
+                    class="form-control"
+                    id="wishText"
+                    rows="4"
+                    placeholder="Write your festival wishes..."
+                    required></textarea>
+            </div>
+
+            <button type="submit" class="btn-gold w-100">
+                Share My Wishes ✨
+            </button>
+
+            <div id="wishMessage" role="status" aria-live="polite"></div>
+        </form>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p class="mb-2">
+        Made with <span>♥</span> to celebrate Nepal's culture.
+    </p>
+
+    <p class="mb-0 small">
+        © <span id="year"></span> Nepal Festivals | Tihar & Chhath
+    </p>
+</footer>
+
+<!-- Bootstrap JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    // Automatically update the footer year
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+
+    // Demonstration form: displays the wish on this page only.
+    // It does not send or save the message to a server.
+    const wishesForm = document.getElementById("wishesForm");
+    const wishMessage = document.getElementById("wishMessage");
+
+    wishesForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const name = document.getElementById("visitorName").value.trim();
+        const festival = document.getElementById("festival").value;
+        const message = document.getElementById("wishText").value.trim();
+
+        if (!name || !festival || !message) {
+            return;
+        }
+
+        wishMessage.textContent =
+            "Thank you, " + name + "! Your " + festival +
+            " wishes: “" + message + "”";
+
+        wishMessage.style.display = "block";
+        wishesForm.reset();
+    });
+</script>
+
+</body>
+</html>
